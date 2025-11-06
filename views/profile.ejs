@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body>
+  <div class="text-center mt-5">
+    <div class="flex justify-end px-5">
+      <a href="/logout" class="px-3 py-2 bg-red-500 rounded-md">Logout</a>
+    </div>
+    <div class="flex justify-center items-center space-x-3 mb-2">
+      <h1 class="text-2xl font-semibold">Hello <%= user.name %></h1>
+      <h1 class="text-2xl font-semibold"> <%= user.content %></h1>
+    </div>
+    <h6 class="text-gray-600">Create Your Todo activity</h6>
+
+    <form action="/post" method="post" class="flex flex-col space-y-2 w-72 mx-auto mt-6 p-3 border rounded shadow">
+      <textarea name="content" placeholder="Write something..." rows="2" class="border p-2 rounded resize-none focus:outline-none focus:ring-1 focus:ring-blue-400"></textarea>
+      <input type="submit" value="Create Todo" class="bg-blue-500 text-white p-2 rounded cursor-pointer hover:bg-blue-600 transition" />
+    </form>
+
+    <div class="w-full max-w-2xl mx-auto mt-10">
+      <h1 class="text-2xl font-semibold text-center mb-6">Your Todo List</h1>
+      <% user.todos.reverse().forEach(function(todos){ %>
+      <div class="bg-gray-300 p-4 rounded-lg shadow mb-5 h-30 w-256">
+          <div class="mb-2">
+             <p class="text-gray-700"><%=todos.content%></p>
+         </div>
+         <div class="flex justify-center gap-6 mt-4">
+             <a href="/edit/<%= todos._id %>" class="bg-yellow-400 hover:bg-yellow-500 text-black font-medium px-4 py-2 rounded-md transition">Edit</a>
+             <a href="/delete/<%= todos._id %>" class="bg-red-500 hover:bg-red-600 text-white font-medium px-4 py-2 rounded-md transition">Delete</a>
+         </div>
+
+      </div>
+        
+      <%}) %>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>
